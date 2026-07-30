@@ -1,0 +1,10 @@
+{% extends 'applications/base.html' %}
+{% block content %}
+<h3>{% if form.instance.pk %}Edit{% else %}Add{% endif %} Application</h3>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="{% url 'application_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

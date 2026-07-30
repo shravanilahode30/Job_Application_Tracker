@@ -1,0 +1,10 @@
+{% extends 'applications/base.html' %}
+{% block content %}
+<h3>Delete Application</h3>
+<p>Are you sure you want to delete the application for <strong>{{ application.company_name }}</strong> - {{ application.role_title }}?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'application_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

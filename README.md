@@ -19,6 +19,7 @@ A full-stack web application to track job applications — built with Django, Dj
 - **Database:** SQLite (see note below)
 - **Frontend:** Django templates, Bootstrap 5, Bootstrap Icons
 - **Auth:** Django's built-in authentication system
+- **Testing:** Selenium WebDriver, Pytest, Django Test Framework
 
 ## Architecture Notes
 
@@ -66,4 +67,30 @@ Authentication required for all endpoints (`/api-auth/login/` for browsable API 
 - Password reset flow
 - Export applications to CSV
 
+## Testing
 
+This project includes a multi-layer automated test suite covering UI, CRUD, and API-level behavior.
+
+### 1. Selenium UI Tests (`selenium_tests/`)
+- **`test_login.py`** — valid and invalid login flow verification
+- **`test_crud.py`** — end-to-end Add, Edit, and Delete application flows through the actual UI
+
+Run with:
+```bash
+pytest selenium_tests/ -v
+```
+Requires the Django dev server running locally (`python manage.py runserver`) and Chrome installed.
+
+### 2. Django REST Framework API Tests (`applications/tests.py`)
+- Authentication enforcement (unauthenticated requests blocked)
+- Per-user data isolation (users cannot view, edit, or delete other users' applications)
+- Full CRUD coverage via the API
+- Auto-assignment of the logged-in user on record creation
+
+Run with:
+```bash
+python manage.py test applications
+```
+Uses Django's isolated test database — does not touch local development data.
+
+**Tools used:** Selenium WebDriver, Pytest, Django's built-in test framework, DRF's `APIClient`
